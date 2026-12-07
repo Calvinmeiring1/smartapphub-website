@@ -1,3 +1,4 @@
+import { useState } from "react";
 import SEO from "../components/SEO";
 import SittersScreens from "../components/SittersScreens";
 import SittersFilm from "../components/SittersFilm";
@@ -29,9 +30,10 @@ const sittersSchema = {
 };
 
 export default function Sitters() {
+  const [catsActive, setCatsActive] = useState(false);
   return (
     <div className="relative isolate">
-      <SittersBackground />
+      <SittersBackground catsActive={catsActive} setCatsActive={setCatsActive} />
       <SEO
         title="Sitters — Trusted pet & house sitting | SmartAppHub"
         description="Find pet and house sitters with Sitters for iPhone and Android in South Africa, the US, UK, Canada and Australia. Browse profiles, chat and book care."
@@ -39,9 +41,11 @@ export default function Sitters() {
         appleAppId="6813810656"
       />
       <StructuredData data={sittersSchema} />
-      <Hero />
+      <Hero hideLunaStory={catsActive} />
       <Stats />
-      <SittersFilm />
+      <div className={catsActive ? "invisible" : undefined} inert={catsActive}>
+        <SittersFilm />
+      </div>
       <Features />
       <SittersScreens />
       <SafetyTrust />

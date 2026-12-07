@@ -4,7 +4,7 @@ import Button from "./Button";
 import Badge from "./Badge";
 import PhoneMockup from "./PhoneMockup";
 
-export default function Hero() {
+export default function Hero({ hideLunaStory }: { hideLunaStory: boolean }) {
   return (
     <div className="relative overflow-hidden pt-40 pb-20 md:pt-48 md:pb-28">
       {/* Background atmosphere */}
@@ -39,7 +39,7 @@ export default function Hero() {
           <p className="mt-6 text-xs text-[var(--color-text-faint)]">
             Free for pet owners · No booking fees hidden
           </p>
-          <a href="#sitters-film" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]">
+          <a href="#sitters-film" inert={hideLunaStory} className={`mt-5 inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)] ${hideLunaStory ? "invisible" : ""}`}>
             <Play size={14} aria-hidden="true" /> Watch Luna’s story <span className="text-[var(--color-text-faint)]">· 16 seconds</span>
           </a>
         </div>
