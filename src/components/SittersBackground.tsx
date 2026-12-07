@@ -77,7 +77,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
       <div aria-hidden="true" data-background-preference={preference} className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0a]">
         {catsActive && <img src={catsPoster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_top] blur-2xl brightness-50" />}
         <img src={allowed ? poster : lunaPoster} alt="" className={`absolute w-full ${framing}`} />
-        {allowed && !failed && <video key={clip} ref={video} src={clip} muted loop={catsUnavailable} playsInline preload="metadata"
+        {allowed && !failed && <video ref={video} src={clip} muted loop={catsUnavailable} playsInline preload="metadata"
           poster={poster} onPlaying={() => setFade(false)} onTimeUpdate={(event) => {
             const player = event.currentTarget;
             if (!catsUnavailable && completedPlays.current === 1 && player.duration - player.currentTime <= 0.75) {
