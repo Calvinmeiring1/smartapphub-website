@@ -44,7 +44,9 @@ export default function Hero({ hideLunaStory }: { hideLunaStory: boolean }) {
           </a>
         </div>
 
-        <PhoneMockup />
+        <div className="lg:translate-x-16 xl:translate-x-28">
+          <PhoneMockup />
+        </div>
       </Container>
     </div>
   );

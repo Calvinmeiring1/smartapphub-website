@@ -80,7 +80,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
         {allowed && !failed && <video key={clip} ref={video} src={clip} muted loop={catsUnavailable} playsInline preload="metadata"
           poster={poster} onPlaying={() => setFade(false)} onTimeUpdate={(event) => {
             const player = event.currentTarget;
-            if (!catsUnavailable && completedPlays.current === 1 && player.duration - player.currentTime <= 0.55) {
+            if (!catsUnavailable && completedPlays.current === 1 && player.duration - player.currentTime <= 0.75) {
               setFade(true);
             }
           }} onError={() => {
