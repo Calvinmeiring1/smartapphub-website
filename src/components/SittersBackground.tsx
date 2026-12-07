@@ -4,6 +4,8 @@ import { Pause, Play } from "lucide-react";
 
 const lunaClip = "/media/sitters-background.mp4";
 const catsClip = "/media/sitters-cozy-cats.mp4";
+const mobileClip = "/media/sitters-mobile-background.mp4";
+const mobileCatsStart = 20;
 const lunaPoster = "/media/sitters-intro-poster.webp";
 const catsPoster = "/media/sitters-cozy-cats.webp";
 
@@ -12,11 +14,12 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   setCatsActive: (active: boolean) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
-  const clip = catsActive ? catsClip : lunaClip;
+  const [mobile, setMobile] = useState(false);
+  const clip = mobile ? mobileClip : catsActive ? catsClip : lunaClip;
   const [catsUnavailable, setCatsUnavailable] = useState(false);
   const completedPlays = useRef(0);
-  const poster = clip === catsClip ? catsPoster : lunaPoster;
-  const framing = catsActive
+  const poster = catsActive ? catsPoster : lunaPoster;
+  const framing = mobile || catsActive
     ? "inset-x-0 top-[73px] h-[calc(100%-73px)] object-contain object-top md:object-cover md:object-[60%_top]"
     : "inset-0 h-full object-cover object-[60%_center]";
   const [allowed, setAllowed] = useState(false);
@@ -24,6 +27,19 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   const [failed, setFailed] = useState(false);
   const [fade, setFade] = useState(false);
   const [preference, setPreference] = useState("checking");
+
+  useEffect(() => {
+    const narrow = window.matchMedia("(width < 48rem)");
+    const update = () => {
+      setMobile(narrow.matches);
+      completedPlays.current = 0;
+      setFade(false);
+      setCatsActive(false);
+    };
+    update();
+    narrow.addEventListener("change", update);
+    return () => narrow.removeEventListener("change", update);
+  }, [setCatsActive]);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -75,11 +91,15 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   return (
     <>
       <div aria-hidden="true" data-background-preference={preference} className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0a]">
-        {catsActive && <img src={catsPoster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_top] blur-2xl brightness-50" />}
+        {(mobile || catsActive) && <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_top] blur-2xl brightness-50" />}
         <img src={allowed ? poster : lunaPoster} alt="" className={`absolute w-full ${framing}`} />
-        {allowed && !failed && <video ref={video} src={clip} muted loop={catsUnavailable} playsInline preload="metadata"
+        {allowed && !failed && <video ref={video} src={clip} muted loop={mobile || catsUnavailable} playsInline preload="metadata"
           poster={poster} onPlaying={() => setFade(false)} onTimeUpdate={(event) => {
             const player = event.currentTarget;
+            if (mobile) {
+              setCatsActive(player.currentTime >= mobileCatsStart);
+              return;
+            }
             if (!catsUnavailable && completedPlays.current === 1 && player.duration - player.currentTime <= 0.75) {
               setFade(true);
             }
@@ -92,6 +112,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
             } else setFailed(true);
           }}
           onEnded={(event) => {
+            if (mobile) return;
             if (++completedPlays.current === 2) {
               completedPlays.current = 0;
               setCatsActive(clip === lunaClip);

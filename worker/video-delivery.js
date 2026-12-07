@@ -6,6 +6,7 @@ const videos = new Set([
   "/media/sitters-film-v3.mp4",
   "/media/sitters-background.mp4",
   "/media/sitters-cozy-cats.mp4",
+  "/media/sitters-mobile-background.mp4",
 ]);
 
 export default {
