@@ -17,7 +17,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   const completedPlays = useRef(0);
   const poster = clip === catsClip ? catsPoster : lunaPoster;
   const framing = catsActive
-    ? "inset-x-0 top-[73px] h-[calc(100%-73px)] object-contain"
+    ? "inset-x-0 top-[73px] h-[calc(100%-73px)] object-contain object-top [@media(min-aspect-ratio:16/9)]:object-cover"
     : "inset-0 h-full object-cover object-[60%_center]";
   const [allowed, setAllowed] = useState(false);
   const [paused, setPaused] = useState(false);
