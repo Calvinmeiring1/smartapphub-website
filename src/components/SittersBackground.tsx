@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 
 const lunaClip = "/media/sitters-background.mp4";
 const catsClip = "/media/sitters-cozy-cats.mp4";
-const mobileClip = "/media/sitters-mobile-background.mp4";
+const mobileClip = "/media/sitters-mobile-portrait.mp4";
 const mobileCatsStart = 20;
 const lunaPoster = "/media/sitters-intro-poster.webp";
 const catsPoster = "/media/sitters-cozy-cats.webp";
@@ -19,7 +19,9 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   const [catsUnavailable, setCatsUnavailable] = useState(false);
   const completedPlays = useRef(0);
   const poster = catsActive ? catsPoster : lunaPoster;
-  const framing = mobile || catsActive
+  const framing = mobile
+    ? "inset-0 h-full object-cover object-center"
+    : catsActive
     ? "inset-x-0 top-[73px] h-[calc(100%-73px)] object-contain object-top md:object-cover md:object-[60%_top]"
     : "inset-0 h-full object-cover object-[60%_center]";
   const [allowed, setAllowed] = useState(false);
@@ -91,7 +93,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   return (
     <>
       <div aria-hidden="true" data-background-preference={preference} className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0a]">
-        {(mobile || catsActive) && <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_top] blur-2xl brightness-50" />}
+        {!mobile && catsActive && <img src={poster} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover object-[60%_top] blur-2xl brightness-50" />}
         <img src={allowed ? poster : lunaPoster} alt="" className={`absolute w-full ${framing}`} />
         {allowed && !failed && <video ref={video} src={clip} muted loop={mobile || catsUnavailable} playsInline preload="metadata"
           poster={poster} onPlaying={() => setFade(false)} onTimeUpdate={(event) => {
