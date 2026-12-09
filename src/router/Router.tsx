@@ -28,6 +28,30 @@ function ScrollToTop() {
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
+
+    if (pathname === "/sitters" && hash === "#download") {
+      const root = document.getElementById("root") ?? document.body;
+      let frame = 0;
+      const align = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          document.getElementById("download")?.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+      };
+      const observer = new ResizeObserver(align);
+      const inputs = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        window.clearTimeout(timeout);
+        for (const input of inputs) window.removeEventListener(input, stop);
+      };
+      const timeout = window.setTimeout(stop, 3500);
+      for (const input of inputs) window.addEventListener(input, stop, { passive: true });
+      observer.observe(root);
+      align();
+      return stop;
+    }
     // Lazy routes may not have mounted when navigation first changes the URL.
     const scrollToTarget = () => {
       const target = document.getElementById(hash.slice(1));

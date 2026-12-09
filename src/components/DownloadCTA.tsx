@@ -4,7 +4,6 @@ import { getDb } from "../firebase";
 import Container from "./Container";
 import Section from "./Section";
 import Button from "./Button";
-import Reveal from "./Reveal";
 import PlatformLogo from "./PlatformLogo";
 import AnimatedCounter from "./AnimatedCounter";
 
@@ -28,10 +27,9 @@ export default function DownloadCTA() {
   }, []);
 
   return (
-    <Section id="download">
+    <Section>
       <Container>
-        <Reveal
-          margin="-80px"
+        <div
           className="relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)]/60 px-8 py-16 text-center sm:px-16"
         >
           <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-full w-[600px] -translate-x-1/2 bg-[var(--color-accent)]/10 blur-[100px]" />
@@ -49,7 +47,7 @@ export default function DownloadCTA() {
             owners and sitters using Sitters for iPhone and Android across South Africa, the US, UK, Canada and Australia.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div id="download" className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href="https://play.google.com/store/apps/details?id=com.smartapphub.thesitters&pcampaignid=web_share" variant="primary">
               <PlatformLogo platform="android" />
               Download on Google Play
@@ -59,7 +57,7 @@ export default function DownloadCTA() {
               Download on the App Store
             </Button>
           </div>
-        </Reveal>
+        </div>
       </Container>
     </Section>
   );
