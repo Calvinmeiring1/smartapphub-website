@@ -120,10 +120,10 @@ export default function Commission() {
 
       <CommissionHero />
       <Services />
-      <TechStackSection />
       <CaseStudies />
       <SittersScreens />
       <Process />
+      <TechStackSection />
       <Section className="border-t border-[var(--color-border)]"><Container className="max-w-4xl">
         <p className="text-xs font-semibold tracking-widest text-[var(--color-accent)]">START WITH THE ESSENTIALS</p>
         <h2 className="mt-3 font-display text-3xl font-semibold text-white">A focused first version of your app</h2>

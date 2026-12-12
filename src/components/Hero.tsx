@@ -25,7 +25,7 @@ export default function Hero({ hideLunaStory }: { hideLunaStory: boolean }) {
           </h1>
 
           <p className="mt-5 max-w-md text-lg leading-relaxed text-white/90">
-            Compare verified sitters and book care at home. Free to join as a pet owner.
+            Compare sitter profiles and book care at home. Free to join as a pet owner.
           </p>
 
           <Button
@@ -37,7 +37,7 @@ export default function Hero({ hideLunaStory }: { hideLunaStory: boolean }) {
           </Button>
 
           <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm font-medium text-white/85">
-            <a href="#how-it-works" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            <a href="#how-it-works" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
               How it works
             </a>
             <a

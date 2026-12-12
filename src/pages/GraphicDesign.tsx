@@ -205,20 +205,19 @@ export default function GraphicDesign() {
             </Reveal>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#business-design" className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white">Explore business design</a>
-            <a href="#wedding-stationery" className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-3 text-sm font-semibold text-white">Explore wedding stationery</a>
-          </div>
+
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             <a href="#business-design" className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]">
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">For your business</p>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-white">A consistent, confident identity.</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">Business stationery, social graphics and print-ready artwork built around your brief.</p>
+              <div aria-hidden="true" className="relative mt-4 flex h-36 items-end overflow-hidden rounded-xl bg-[#172a35] p-5 text-3xl font-bold tracking-tight"><span className="absolute right-4 top-3 size-24 rounded-full bg-[#e6a06d]" /><span className="relative">Make your<br />next move.</span></div>
+              <h2 className="mt-3 font-display text-2xl font-semibold text-white">Business graphics</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">Explore sample layouts for social graphics and print-ready artwork.</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">Business design <ArrowRight size={16} /></span>
             </a>
             <a href="#wedding-stationery" className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 transition-colors hover:border-[var(--color-accent)]">
               <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">For your celebration</p>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-white">Details that belong together.</h2>
+              <div className="mt-4 flex h-36 justify-center gap-3 overflow-hidden rounded-xl bg-[#eeeae2] p-3"><img src="/invite.jpeg" alt="Floral invitation" className="min-w-0 object-contain" /><img src="/rsvp.jpeg" alt="Matching RSVP" className="min-w-0 object-contain" /></div>
+              <h2 className="mt-3 font-display text-2xl font-semibold text-white">Wedding stationery</h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">Invitations, seating charts and matching stationery. Explore Dominique’s work and wedding packages.</p>
               <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white">Wedding stationery <ArrowRight size={16} /></span>
             </a>
@@ -334,7 +333,7 @@ export default function GraphicDesign() {
             <Reveal>
               <h2 className="font-display text-3xl font-semibold text-white text-center">Start your project</h2>
               <p className="mt-4 text-[var(--color-text-muted)] text-center">
-                Contact <strong>Dominique Meiring</strong> for business design or wedding stationery. We typically reply within 5 minutes.
+                Contact <strong>Dominique Meiring</strong> for business design or wedding stationery.
               </p>
             </Reveal>
 
@@ -346,7 +345,7 @@ export default function GraphicDesign() {
                     <CheckCircle2 size={48} className="text-[var(--color-verified)]" />
                     <h3 className="text-xl font-display font-bold text-white">Enquiry Sent!</h3>
                     <p className="text-[var(--color-text-muted)] max-w-sm">
-                      Thank you for reaching out. Dominique will review your brief and get back to you. We typically reply within 5 minutes.
+                      Thank you for reaching out. Dominique will review your brief and get back to you.
                     </p>
                     <button
                       type="button"

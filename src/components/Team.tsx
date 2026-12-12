@@ -25,14 +25,14 @@ const team = [
 
 export default function Team() {
   return (
-    <Section className="border-y border-[var(--color-border)]">
+    <Section id="about" className="border-y border-[var(--color-border)]">
       <Container>
         <div className="mx-auto max-w-xl text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-            Work directly with the people creating your project
+            Meet the people behind SmartAppHub
           </h2>
           <p className="mt-4 text-[var(--color-text-muted)]">
-            We’re Calvin and Dominique, a husband-and-wife studio based in Pretoria. We build apps, websites and graphic design for clients across South Africa.
+            We’re Calvin and Dominique, a two-person studio based in Pretoria. We build apps, websites and graphic design for clients across South Africa.
           </p>
         </div>
 

@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import Container from "../components/Container";
 import SEO from "../components/SEO";
+import { shareImage } from "../components/pageLinks";
 import StructuredData from "../components/StructuredData";
 import Reveal from "../components/Reveal";
 import { ArrowLeft, Calendar, User, Clock } from "lucide-react";
@@ -18,7 +19,7 @@ export default function BlogPost() {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
-    "image": post.image,
+    "image": shareImage("/blog/" + post.slug),
     "author": {
       "@type": "Person",
       "name": post.author

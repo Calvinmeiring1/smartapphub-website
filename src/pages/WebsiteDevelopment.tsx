@@ -29,10 +29,10 @@ export default function WebsiteDevelopment() {
         <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold tracking-widest text-[var(--color-accent)]"><Globe size={14} aria-hidden="true" /> WEBSITE DESIGN & DEVELOPMENT</p>
-            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Website development<br /><span className="text-[var(--color-accent)]">in Pretoria.</span></h1>
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Website development <br /><span className="text-[var(--color-accent)]">in Pretoria.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--color-text-muted)]">Business websites, landing pages and redesigns for small businesses in Pretoria and across South Africa. Show customers what you do and give them a clear way to enquire.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Button href="#contact">Let’s build your website <ArrowRight size={18} aria-hidden="true" /></Button><Button href="#starter-website" variant="secondary">See build estimates</Button></div>
-            <p className="mt-6 text-sm text-[var(--color-text-muted)]">Work directly with Calvin · Pretoria & across South Africa</p>
+            <p className="mt-6 text-sm text-[var(--color-text-muted)]">Landing page build estimate R1,500–R1,800. Hosting and domain costs are separate.</p>
           </div>
           <div className="min-w-0">
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-[var(--color-surface)] shadow-2xl shadow-black/30">
@@ -78,7 +78,7 @@ export default function WebsiteDevelopment() {
         <Container>
           <div className="max-w-2xl">
             <p className="text-sm font-semibold text-[var(--color-accent)]">WEBSITE CASE STUDY · OUR STUDIO</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold text-white">See the thinking behind the build.</h2>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-white">How we built the SmartAppHub website</h2>
             <p className="mt-4 leading-relaxed text-[var(--color-text-muted)]">Designed and built by Calvin, our studio website helps visitors explore app development, website services and graphic design, then contact the right person about their project.</p>
           </div>
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_180px]">

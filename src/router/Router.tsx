@@ -5,6 +5,7 @@ import { logPageView } from "../firebase";
 import Home from "../pages/Home";
 
 const WebsiteDevelopment = lazy(() => import("../pages/WebsiteDevelopment"));
+const OurWork = lazy(() => import("../pages/OurWork"));
 const Contact = lazy(() => import("../pages/Contact"));
 const Sitters = lazy(() => import("../pages/Sitters"));
 const Commission = lazy(() => import("../pages/Commission"));
@@ -29,13 +30,14 @@ function ScrollToTop() {
       return;
     }
 
-    if (pathname === "/sitters" && hash === "#download") {
+    // Off-screen sections replace estimated heights after navigation. Yield to user input.
+    if (hash.length > 1) {
       const root = document.getElementById("root") ?? document.body;
       let frame = 0;
       const align = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          document.getElementById("download")?.scrollIntoView({ block: "start", behavior: "instant" });
+          document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
         });
       };
       const observer = new ResizeObserver(align);
@@ -52,19 +54,6 @@ function ScrollToTop() {
       align();
       return stop;
     }
-    // Lazy routes may not have mounted when navigation first changes the URL.
-    const scrollToTarget = () => {
-      const target = document.getElementById(hash.slice(1));
-      if (!target) return false;
-      target.scrollIntoView({ block: "start", behavior: "instant" });
-      return true;
-    };
-    if (scrollToTarget()) return;
-    const observer = new MutationObserver(() => {
-      if (scrollToTarget()) observer.disconnect();
-    });
-    observer.observe(document.getElementById("root") ?? document.body, { childList: true, subtree: true });
-    return () => observer.disconnect();
   }, [pathname, hash]);
   return null;
 }
@@ -77,6 +66,7 @@ export function AppRoutes() {
         <Suspense fallback={<div role="status" className="min-h-screen pt-32 text-center text-[var(--color-text-muted)]">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/our-work" element={<OurWork />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/sitters" element={<Sitters />} />
             <Route path="/website-development" element={<WebsiteDevelopment />} />

@@ -1,3 +1,5 @@
+import PolicyContents from "../components/PolicyContents";
+import { sectionId } from "../components/pageLinks";
 import SEO from "../components/SEO";
 import Container from "../components/Container";
 import Section from "../components/Section";
@@ -82,6 +84,7 @@ export default function Privacy() {
           <h1 className="font-display text-3xl font-semibold text-white sm:text-4xl">Privacy Policy</h1>
           <p className="mt-3 text-sm text-[var(--color-text-faint)]">Last updated: 16 October 2026</p>
           <BusinessDetails />
+          <PolicyContents sections={sections} privacy />
 
           <div id="website-enquiries" className="mt-8 mb-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
             <h2 className="font-display text-xl font-semibold text-white">Website project enquiries</h2>
@@ -89,7 +92,7 @@ export default function Privacy() {
           </div>
           <div className="mt-10 space-y-8 text-[var(--color-text-muted)]">
             {sections.map((s) => (
-              <div key={s.heading}>
+              <div id={sectionId(s.heading)} key={s.heading}>
                 <h2 className="font-display text-lg font-semibold text-white">{s.heading}</h2>
                 <p className="mt-2 leading-relaxed">{s.body}</p>
               </div>

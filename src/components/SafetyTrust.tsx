@@ -8,7 +8,7 @@ const safetyPoints = [
   {
     icon: UserCheck,
     title: "ID Verification",
-    description: "Every sitter completes a multi-step verification process, including government ID and selfie checks, before they can accept bookings."
+    description: "Sitters reviews a government-issued identity document and a selfie to check the sitter’s identity."
   },
   {
     icon: Lock,
@@ -17,13 +17,13 @@ const safetyPoints = [
   },
   {
     icon: ShieldCheck,
-    title: "Verified Reviews",
-    description: "Only owners who have completed a booking can leave a review, ensuring all feedback is authentic and based on real experiences."
+    title: "Owner reviews",
+    description: "Read feedback from owners and ask about experience with pets like yours."
   },
   {
     icon: Heart,
     title: "Support & Safety",
-    description: "We actively monitor the platform and provide support to ensure a safe, reliable environment for every pet and homeowner."
+    description: "Contact Sitters Support if you have concerns about a profile or booking."
   }
 ];
 
@@ -36,7 +36,7 @@ export default function SafetyTrust() {
             Safety is our top priority
           </h2>
           <p className="mt-4 text-[var(--color-text-muted)]">
-            We've built Sitters with trust at its core, so you can have peace of mind while you're away.
+            Check the sitter’s experience, discuss care needs and agree on updates before you book.
           </p>
         </div>
 

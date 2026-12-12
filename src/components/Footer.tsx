@@ -34,6 +34,8 @@ export default function Footer() {
           <div>
             <h4 className="font-display text-sm font-semibold text-white">Services</h4>
             <ul className="mt-3 space-y-2 text-sm text-[var(--color-text-muted)]">
+              <li><Link to="/our-work" className="hover:text-white">Our work</Link></li>
+              <li><Link to="/#about" className="hover:text-white">About us</Link></li>
               <li><Link to="/commission" className="hover:text-white">App development</Link></li>
               <li><Link to="/website-development" className="hover:text-white">Website development</Link></li>
               <li><Link to="/graphic-design" className="hover:text-white">Graphic design</Link></li>

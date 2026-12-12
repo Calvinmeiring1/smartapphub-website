@@ -6,9 +6,9 @@ import FeatureCard from "./FeatureCard";
 const features = [
   {
     icon: <ShieldCheck size={20} />,
-    title: "Verified sitters",
+    title: "Identity checks",
     description:
-      "Every sitter completes ID verification before they can accept a booking, so you know exactly who's caring for your pet.",
+      "Sitter identity checks include a review of an identity document and a selfie.",
   },
   {
     icon: <Lock size={20} />,

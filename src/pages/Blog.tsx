@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Container from "../components/Container";
 import Section from "../components/Section";
 import SEO from "../components/SEO";
@@ -9,8 +10,11 @@ import { Calendar, User, ArrowRight } from "lucide-react";
 import { blogPosts } from "../data/blogPosts";
 
 export default function Blog() {
+  const [topic, setTopic] = useState("All");
+  const topics = ["All", ...new Set(blogPosts.map(post => post.category))];
+  const results = blogPosts.filter(post => topic === "All" || post.category === topic);
   return (
-    <div className="relative pt-36 min-h-screen">
+    <div className="relative pt-12 min-h-screen">
       <SEO
         title="Blog | Websites, App Development & Design | SmartAppHub"
         description="Practical guides to business websites, mobile app development and graphic design for South African businesses, from SmartAppHub in Pretoria."
@@ -23,20 +27,25 @@ export default function Blog() {
         <Container>
           <Reveal>
             <h1 className="font-display text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-              Our <span className="bg-gradient-to-r from-[var(--color-accent)] to-white bg-clip-text text-transparent">Insights</span>
+              Website, app and design guides
             </h1>
             <p className="mt-6 text-lg text-[var(--color-text-muted)] max-w-2xl">
               Practical guides to planning business websites, building mobile apps and preparing your brand for the web.
             </p>
           </Reveal>
 
-          <div className="mt-20 grid gap-8 md:grid-cols-2">
-            {blogPosts.map((post, i) => (
-              <Reveal key={post.slug} delay={i * 0.1}>
+          <div role="group" aria-label="Filter by topic" className="mt-8 flex flex-wrap gap-2">
+            {topics.map(name => <button key={name} aria-pressed={topic === name} onClick={() => setTopic(name)}
+              className="min-h-11 rounded-full border border-white/20 px-5 text-sm aria-pressed:bg-[var(--color-action)]">{name}</button>)}
+          </div>
+          <p role="status" className="sr-only">{results.length} guides</p>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {results.map((post, i) => (
+              <Reveal key={post.slug} className={topic === "All" && i === 0 ? "md:col-span-2 rounded-3xl ring-1 ring-blue-400/60" : ""}>
                 <Link to={`/blog/${post.slug}`}>
                   <Card hover className="h-full flex flex-col p-8">
                     <div className="flex items-center gap-4 text-xs text-[var(--color-accent)] font-bold tracking-widest uppercase">
-                      <span>{post.category}</span>
+                      <span>{topic === "All" && i === 0 && "Featured · "}{post.category}</span>
                     </div>
                     <h2 className="mt-4 font-display text-2xl font-bold text-white group-hover:text-[var(--color-accent)] transition-colors">
                       {post.title}

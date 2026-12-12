@@ -56,13 +56,14 @@
   --color-surface: #161616;
   --color-surface-hover: #1c1c1c;
   --color-border: #262626;
-  --color-accent: #5b7fff;
+  --color-accent: #91adff;
+  --color-action: #3455cc;
   --color-accent-soft: #5b7fff1a;
   --color-verified: #4ade80;
   --color-verified-soft: #4ade8014;
   --color-text: #f5f5f5;
-  --color-text-muted: #9a9a9a;
-  --color-text-faint: #616161;
+  --color-text-muted: #c1c6d2;
+  --color-text-faint: #acb3c3;
 
   --radius-card: 24px;
   --radius-pill: 999px;
@@ -106,7 +107,7 @@ h1, h2, h3, h4 {
 }
 
 ::selection {
-  background: var(--color-accent);
+  background: var(--color-action);
   color: white;
 }
 
@@ -133,7 +134,10 @@ h1, h2, h3, h4 {
 /* Visible keyboard focus */
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 6px;
@@ -340,7 +344,7 @@ summary:focus-visible {
 .showcase-static-body a { margin-top: auto; padding-top: 20px; }
 .showcase-static-phone { display: flex; flex-direction: column; align-items: center; width: 140px; height: 220px; padding: 10px 16px; border: 2px solid #465274; border-radius: 22px; background: #0a101d; }
 .showcase-static-notch { width: 44px; height: 7px; border-radius: 9px; background: #27334a; }
-.showcase-static-app-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-block: 17px 12px; border-radius: 12px; background: var(--color-accent); color: white; font-weight: 600; font-size: 24px; }
+.showcase-static-app-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-block: 17px 12px; border-radius: 12px; background: var(--color-action); color: white; font-weight: 600; font-size: 24px; }
 .showcase-static-phone strong { font-size: 12px; color: white; }
 .showcase-static-line { width: 100%; height: 4px; margin-top: 10px; border-radius: 5px; background: #344362; }
 .showcase-static-line + .showcase-static-line { width: 70%; margin-top: 6px; }

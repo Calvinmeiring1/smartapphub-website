@@ -17,7 +17,7 @@ export default function ScrollShowcase() {
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const compact = window.matchMedia("(max-height: 650px)");
+    const compact = window.matchMedia("(max-height: 650px), (max-width: 767px)");
     const syncMode = () => setStaticMode(motion.matches || compact.matches);
     syncMode();
     motion.addEventListener("change", syncMode);

@@ -9,9 +9,13 @@ for (const route of [...routes, "/404"]) {
   const { html, metadata } = await render(route);
   if (!/<h1[\s>]/.test(html) || html.includes("Loading page…")) throw new Error(`Incomplete page HTML: ${route}`);
   if (metadata.canonical !== `https://smartapphub.co.za${route}`) throw new Error(`Incorrect canonical: ${route}`);
+  const image = "https://smartapphub.co.za/social/" + (route.slice(1).replaceAll("/", "-") || "home") + ".jpg";
   let page = template.replace(/<title>.*?<\/title>/s, `<title>${escape(metadata.title)}</title>`);
   for (const [attr, key, value] of [
     ["name", "description", metadata.description],
+    ["property", "og:url", metadata.canonical],
+    ["property", "og:image", image],
+    ["name", "twitter:image", image],
     ["property", "og:title", metadata.title],
     ["property", "og:description", metadata.description],
     ["property", "og:type", metadata.ogType],

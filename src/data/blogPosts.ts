@@ -23,6 +23,7 @@ export const blogPosts: BlogPostData[] = [
   ...serviceBlogPosts,
   {
     slug: "how-to-build-app-south-africa",
+    relatedLinks: [{ href: "/commission#estimator", label: "Estimate your app cost" }, { href: "/blog/mobile-app-mvp-planning", label: "Plan a first release" }],
     title: "How to Build a Successful Mobile App in South Africa (2026)",
     excerpt: "A comprehensive guide for entrepreneurs and businesses looking to launch their first mobile application in the SA market, focusing on data efficiency and local payments.",
     date: "May 15, 2026",
@@ -75,6 +76,7 @@ export const blogPosts: BlogPostData[] = [
   },
   {
     slug: "modern-wedding-stationery-trends",
+    relatedLinks: [{ href: "/graphic-design#portfolio", label: "Browse stationery designs" }, { href: "/buy-mini-app", label: "Preview the wedding apps" }],
     title: "Modern Wedding Stationery: Digital Trends for 2026",
     excerpt: "Explore how digital stationery and mini-apps are transforming the wedding experience for couples in South Africa.",
     date: "June 10, 2026",
@@ -119,12 +121,13 @@ export const blogPosts: BlogPostData[] = [
   },
   {
     slug: "native-vs-cross-platform",
+    relatedLinks: [{ href: "/commission#estimator", label: "Estimate your app cost" }, { href: "/blog/mobile-app-mvp-planning", label: "Plan a first release" }],
     title: "Native vs. Cross-Platform: Which is Right for Your Business?",
     excerpt: "Comparing Kotlin/Swift with Flutter/React Native to help you make the right choice for your project's longevity and performance.",
     date: "June 02, 2026",
     publishedDate: "2026-06-02",
     author: "Calvin",
-    category: "Insights",
+    category: "Development",
     readTime: "6 min read",
     image: "https://smartapphub.co.za/apple-touch-icon.png",
     content: [

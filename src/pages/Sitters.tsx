@@ -21,7 +21,7 @@ const sittersSchema = {
   "name": "Sitters",
   "operatingSystem": "Android, iOS",
   "applicationCategory": "LifestyleApplication",
-  "description": "Trusted pet & house sitting marketplace. Find verified sitters, book securely, and keep your pets comfortable at home while you're away.",
+  "description": "Trusted pet & house sitting marketplace. Compare sitter profiles, book securely, and keep your pets comfortable at home while you're away.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -35,13 +35,14 @@ export default function Sitters() {
     <div className="relative isolate">
       <SittersBackground catsActive={catsActive} setCatsActive={setCatsActive} />
       <SEO
-        title="Sitters — Trusted pet & house sitting | SmartAppHub"
+        title="Find a pet sitter near you | Sitters | SmartAppHub"
         description="Find pet and house sitters with Sitters for iPhone and Android in South Africa, the US, UK, Canada and Australia. Browse profiles, chat and book care."
         canonical="https://smartapphub.co.za/sitters"
         appleAppId="6813810656"
       />
       <StructuredData data={sittersSchema} />
       <Hero hideLunaStory={catsActive} />
+      <HowItWorks />
       <Stats />
       <div className={catsActive ? "invisible" : undefined} inert={catsActive}>
         <SittersFilm />
@@ -50,7 +51,6 @@ export default function Sitters() {
       <SittersScreens />
       <SafetyTrust />
       <SittersPayments />
-      <HowItWorks />
       <Countries />
       <Testimonials />
       <FAQ />

@@ -276,7 +276,7 @@ export default function BuyMiniApp() {
           <div className="max-w-2xl">
             <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-[var(--color-accent)]"><Sparkles size={15} /> The mini app collection</p>
             <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl">Buy a <span className="text-[var(--color-accent)]">Mini App</span></h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">Thoughtful little tools for your big day. Plan the celebration, collect the memories, and make more time for the moments that matter.</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">Plan your wedding with Weddara and collect guest photos with VowVault. Try both previews before you buy.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[var(--color-text-muted)] sm:text-sm">
             <span className="flex items-center gap-2"><Check size={15} className="text-[var(--color-accent)]" /> Ready-made apps</span>
@@ -296,15 +296,15 @@ export default function BuyMiniApp() {
                 <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">Weddara · your planner</span>
                 <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">VowVault · your gallery</span>
               </div>
+              <div className="flex flex-wrap mt-5 gap-3">
+                <Button variant="secondary" className="!px-4 !py-2.5 !text-xs" onClick={() => openPreview(apps[1].name)}><PlayCircle size={15} /> Preview VowVault</Button>
+                <Button variant="secondary" className="!px-4 !py-2.5 !text-xs" onClick={() => openPreview(apps[2].name)}><PlayCircle size={15} /> Preview Weddara</Button>
+              </div>
               <div className="mt-6 flex items-baseline gap-3"><span className="font-display text-4xl font-semibold text-white">R599</span><span className="text-sm text-[var(--color-text-muted)] line-through">R698 separately</span></div>
               <div className="max-w-md">{renderPurchase(apps[0])}</div>
             </div>
             <div className="flex flex-col justify-center border-t border-white/10 bg-black/10 lg:border-l lg:border-t-0">
               <MiniAppCover kind="bundle" />
-              <div className="flex flex-wrap justify-center gap-3 p-5">
-                <Button variant="secondary" className="!px-4 !py-2.5 !text-xs" onClick={() => openPreview(apps[1].name)}><PlayCircle size={15} /> Preview VowVault</Button>
-                <Button variant="secondary" className="!px-4 !py-2.5 !text-xs" onClick={() => openPreview(apps[2].name)}><PlayCircle size={15} /> Preview Weddara</Button>
-              </div>
             </div>
           </article>
 

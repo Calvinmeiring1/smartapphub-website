@@ -76,7 +76,7 @@ export default function PortfolioGallery() {
                   aria-pressed={filter === cat}
                   className={`rounded-full px-6 py-2 text-xs font-bold tracking-widest uppercase transition-all active:scale-95 ${
                     filter === cat
-                      ? "bg-[var(--color-accent)] text-white shadow-[0_0_20px_rgba(91,127,255,0.3)]"
+                      ? "bg-[var(--color-action)] text-white shadow-[0_0_20px_rgba(91,127,255,0.3)]"
                       : "bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-white"
                   }`}
                 >

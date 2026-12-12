@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { Pause, Play } from "lucide-react";
 
 const lunaClip = "/media/sitters-background.mp4";
 const catsClip = "/media/sitters-cozy-cats.mp4";
-const mobileClip = "/media/sitters-mobile-background.mp4";
+const mobileClip = "/media/sitters-mobile-background.mp4?v=2";
 const mobileCatsStart = 20;
 const lunaPoster = "/media/sitters-intro-poster.webp";
 const catsPoster = "/media/sitters-cozy-cats.webp";
@@ -46,11 +46,12 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & {
-      connection?: EventTarget & { saveData?: boolean };
+      connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
     }).connection;
     const update = () => {
-      setPreference(motion.matches ? "reduced-motion" : connection?.saveData ? "save-data" : "normal");
-      const playbackAllowed = !motion.matches && !connection?.saveData;
+      const saveData = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
+      setPreference(motion.matches ? "reduced-motion" : saveData ? "save-data" : "normal");
+      const playbackAllowed = !motion.matches && !saveData;
       setAllowed(playbackAllowed);
       if (!playbackAllowed) setCatsActive(false);
     };
@@ -129,7 +130,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/80 via-[#0a0a0a]/40 to-transparent" />
         <div className={`absolute inset-0 bg-[#0a0a0a] transition-opacity duration-500 motion-reduce:transition-none ${allowed && fade ? "opacity-100" : "opacity-0"}`} />
       </div>
-      {!failed && <button type="button" onClick={() => {
+      {!failed && typeof document !== "undefined" && createPortal(<button type="button" onClick={() => {
         const shouldPlay = !allowed || paused;
         // Mount the player before play(), keeping both within the user's tap.
         flushSync(() => {
@@ -145,10 +146,10 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
         void player.play().catch(() => setPaused(true));
       }}
         aria-label={!allowed || paused ? "Play background animation" : "Pause background animation"}
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/85 px-3 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-sm hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+        className="fixed right-16 top-3.5 z-50 flex size-11 justify-center md:top-auto md:bottom-4 md:right-4 md:h-auto md:w-auto items-center gap-2 rounded-full border border-white/20 bg-black/85 px-3 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-sm hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
         {!allowed || paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-        {!allowed || paused ? "Play animation" : "Pause animation"}
-      </button>}
+        <span className="hidden md:inline">{!allowed || paused ? "Play animation" : "Pause animation"}</span>
+      </button>, document.body)}
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function Stats() {
           const data = snap.data();
           setStats([
             { id: "users", value: data.users || 0, suffix: "+", label: "Users" },
-            { id: "sitters", value: data.sitters || 0, suffix: "+", label: "Verified sitters" },
+            { id: "sitters", value: data.sitters || 0, suffix: "+", label: "Sitters" },
             { id: "countries", value: 5, suffix: "", label: "Countries" },
           ]);
         }
@@ -38,24 +38,18 @@ export default function Stats() {
 
   return (
     <Container>
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-4">
+      <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-border)]">
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col items-center gap-1 bg-[var(--color-bg)] py-8 text-center">
             <AnimatedCounter
               value={stat.value}
               suffix={stat.suffix}
-              className="font-display text-4xl font-semibold text-white sm:text-5xl"
+              className="font-display text-2xl font-semibold text-white sm:text-5xl"
             />
             <span className="text-sm text-[var(--color-text-muted)]">{stat.label}</span>
           </div>
         ))}
-        <div className="flex flex-col items-center justify-center gap-1 bg-[var(--color-bg)] py-8 text-center">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-verified)] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--color-verified)]" />
-          </span>
-          <span className="mt-1.5 text-sm text-[var(--color-text-muted)]">Growing every day</span>
-        </div>
+
       </div>
     </Container>
   );

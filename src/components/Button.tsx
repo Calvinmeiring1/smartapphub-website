@@ -19,7 +19,7 @@ const base =
 
 const variants: Record<string, string> = {
   primary:
-    "bg-[var(--color-accent)] text-white hover:brightness-110 shadow-[0_0_0_1px_rgba(91,127,255,0.4)] hover:shadow-[0_0_24px_rgba(91,127,255,0.35)]",
+    "bg-[var(--color-action)] text-white hover:brightness-110 shadow-[0_0_0_1px_rgba(91,127,255,0.4)] hover:shadow-[0_0_24px_rgba(91,127,255,0.35)]",
   secondary:
     "bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] hover:border-white/20",
   ghost: "text-[var(--color-text-muted)] hover:text-white",

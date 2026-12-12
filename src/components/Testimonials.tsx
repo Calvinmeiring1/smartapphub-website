@@ -6,15 +6,15 @@ import Reveal from "./Reveal";
 
 const testimonials = [
   {
-    name: "Film Freak South Africa",
-    role: "Professional Sitter",
-    content: "Great app, now I can connect with my customers better and have my sitting gigs better organised.",
-    rating: 5,
-  },
-  {
     name: "Jade Le Roux",
     role: "Pet Owner",
     content: "The very best app in this category by far!!!",
+    rating: 5,
+  },
+  {
+    name: "Film Freak South Africa",
+    role: "Professional Sitter",
+    content: "Great app, now I can connect with my customers better and have my sitting gigs better organised.",
     rating: 5,
   },
   {
@@ -37,10 +37,10 @@ export default function Testimonials() {
       <Container>
         <div className="mx-auto max-w-xl text-center">
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-            Trusted by pet owners everywhere
+            What owners and sitters say
           </h2>
           <p className="mt-4 text-[var(--color-text-muted)]">
-            Join our growing community of happy owners and sitters.
+            Reviews from people using Sitters.
           </p>
         </div>
 

@@ -4,10 +4,11 @@ import Container from "./Container";
 import Section from "./Section";
 
 const faqs = [
+  { question: "Can I check availability before I book?", answer: "Enter your dates and pet type in the app to compare local sitters. Availability varies by area and dates. Review the price before confirming." },
   {
     question: "How do I become a sitter?",
     answer:
-      "Download the app, create a profile, and complete ID verification. Once approved, you can start accepting booking requests from owners near you.",
+      "Download Sitters, create a sitter profile and follow the identity verification steps in the app.",
   },
   {
     question: "How are payments handled?",
@@ -15,9 +16,9 @@ const faqs = [
       "Current booking payments use PayFast. After care and owner confirmation, eligible earnings become available for a sitter payout request, reconciled by an administrator. Paystack direct split settlement is planned but not yet enabled. See the payment details on this page and our terms for the distinction.",
   },
   {
-    question: "Are sitters verified?",
+    question: "What does identity verification cover?",
     answer:
-      "Yes. Every sitter completes an identity verification check before their profile goes live, and their rating history is visible to owners.",
+      "Sitters reviews a government-issued identity document and a selfie to check identity. This does not assess pet care skills. Read reviews and discuss your pet’s routine before booking.",
   },
   {
     question: "Can I book overnight stays?",
@@ -55,6 +56,7 @@ export default function FAQ() {
                   />
                 </button>
                 <div
+                  aria-hidden={!isOpen}
                   className={`grid overflow-hidden transition-all duration-300 ease-in-out ${
                     isOpen ? "grid-rows-[1fr] pb-5 opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}

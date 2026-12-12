@@ -47,8 +47,8 @@ export default function Home() {
       <div className="alive-drift pointer-events-none absolute left-1/2 top-[-10%] -z-10 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[var(--color-accent)]/10 blur-[120px]" />
 
       <CompanyHero />
-      <ScrollShowcase />
       <SelectedWork />
+      <ScrollShowcase />
       <ProjectProcess />
       <Team />
       <ProjectInvitation />

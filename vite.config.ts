@@ -34,9 +34,16 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,ico,png,svg,jpg,jpeg,webp,woff2}'],
+        globPatterns: ['**/*.{js,css,ico,woff2}'],
+        // Gallery images and app screens are cached only when viewed.
+
         navigateFallback: null,
         runtimeCaching: [
+          {
+            urlPattern: ({ request, sameOrigin, url }) => sameOrigin && request.destination === 'image' && /^\/(work|media)\//.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'studio-images', expiration: { maxEntries: 50, maxAgeSeconds: 604800 } },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com.*/,
             handler: 'StaleWhileRevalidate',

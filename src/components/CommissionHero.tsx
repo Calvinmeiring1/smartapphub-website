@@ -11,7 +11,7 @@ export default function CommissionHero() {
 
       <Container className="text-center">
         <Reveal trigger="mount" y={16} className="mx-auto max-w-2xl">
-          <Badge>Now taking on new projects</Badge>
+          <Badge>Android & iOS development</Badge>
 
           <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">
             App development in Pretoria.{" "}
@@ -22,14 +22,16 @@ export default function CommissionHero() {
             Work directly with Calvin to build a native Android or iOS app. Based in Pretoria, we work remotely with clients across South Africa, with the essential features your first version needs, from the brief through testing and launch.
           </p>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Button
               href="#contact"
               variant="primary"
             >
               Discuss your app
             </Button>
+            <Button variant="secondary" href="#estimator">Estimate your app cost</Button>
           </div>
+          <p className="mt-5 flex flex-wrap justify-center gap-x-6 text-sm text-blue-200"><a className="py-3 underline" href="#case-studies">See how we built Sitters</a><a className="py-3 underline" href="#process">From brief to launch</a></p>
         </Reveal>
       </Container>
     </div>

@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 
 import { MetadataContext } from "./PageMetadata";
 
+import { shareImage } from "./pageLinks";
+
 interface SEOProps {
   title: string;
   description: string;
@@ -43,6 +45,10 @@ export default function SEO({
     const ogTypeTag = document.querySelector('meta[property="og:type"]');
     if (ogTypeTag) ogTypeTag.setAttribute("content", ogType);
 
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical);
+    const image = shareImage(pathname.startsWith("/profile") ? "/sitters" : new URL(canonical).pathname);
+    document.querySelectorAll('meta[property="og:image"],meta[name="twitter:image"]').forEach(tag => tag.setAttribute("content", image));
+
     // Update Canonical
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (canonicalTag) {
@@ -66,7 +72,7 @@ export default function SEO({
       appBanner?.remove();
     }
     return () => appBanner?.remove();
-  }, [title, description, canonical, ogType, appleAppId]);
+  }, [title, description, canonical, ogType, appleAppId, pathname]);
 
   return null;
 }

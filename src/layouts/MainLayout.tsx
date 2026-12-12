@@ -58,8 +58,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <CanonicalLink />
       <MouseSpotlight />
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-black focus:p-4">Skip to content</a>
       <Navbar />
-      <main className="min-w-0 flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
       <Footer />
     </div>
   );

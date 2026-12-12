@@ -156,7 +156,7 @@ export default function Process() {
                  <p className="text-sm font-medium text-[var(--color-text-faint)] uppercase tracking-[0.3em]">Ready to start the journey?</p>
                  <a
                    href="#contact"
-                   className="group relative inline-flex items-center gap-3 rounded-full bg-white px-10 py-4 text-xs font-bold tracking-[0.2em] text-black uppercase transition-all hover:bg-[var(--color-accent)] hover:text-white"
+                   className="group relative inline-flex items-center gap-3 rounded-full bg-white px-10 py-4 text-xs font-bold tracking-[0.2em] text-black uppercase transition-all hover:bg-[var(--color-action)] hover:text-white"
                  >
                     Get your quote
                     <Rocket size={16} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />

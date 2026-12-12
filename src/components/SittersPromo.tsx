@@ -13,15 +13,15 @@ const SCENES = [
     tag: "PET OWNERS",
     color: "#7fb5c9", // sky
     headline: "Need a pet sitter? Find one nearby in minutes.",
-    sub: "Search verified sitters and dog walkers close to home.",
+    sub: "Search for sitters and dog walkers close to home.",
     icon: Search,
     shot: true,
   },
   {
     tag: "TRUST & SAFETY",
     color: "#f2a93b", // marigold
-    headline: "Every sitter is ID-verified and background-checked.",
-    sub: "Vetting happens before you ever chat — book with confidence.",
+    headline: "How Sitters checks identity",
+    sub: "Identity checks include a review of an ID document and a selfie.",
     icon: ShieldCheck,
   },
   {
@@ -35,7 +35,7 @@ const SCENES = [
     tag: "LIVE TRACKING",
     color: "#7fb5c9", // sky
     headline: "Follow every walk live with real-time GPS.",
-    sub: "See the route, the pace, know your pet is safe.",
+    sub: "See the route, the pace, and follow your pet’s walk.",
     icon: MapPin,
   },
   {
