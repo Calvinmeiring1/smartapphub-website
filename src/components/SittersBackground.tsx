@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 
 const lunaClip = "/media/sitters-background.mp4";
 const catsClip = "/media/sitters-cozy-cats.mp4";
-const mobileClip = "/media/sitters-mobile-portrait.mp4";
+const mobileClip = "/media/sitters-mobile-background.mp4";
 const mobileCatsStart = 20;
 const lunaPoster = "/media/sitters-intro-poster.webp";
 const catsPoster = "/media/sitters-cozy-cats.webp";
@@ -20,7 +20,7 @@ export default function SittersBackground({ catsActive, setCatsActive }: {
   const completedPlays = useRef(0);
   const poster = catsActive ? catsPoster : lunaPoster;
   const framing = mobile
-    ? "inset-0 h-full object-cover object-center"
+    ? `inset-x-0 top-[73px] h-[calc(100%-73px)] object-cover ${catsActive ? "object-[25%_center]" : "object-[52%_center]"}`
     : catsActive
     ? "inset-x-0 top-[73px] h-[calc(100%-73px)] object-contain object-top md:object-cover md:object-[60%_top]"
     : "inset-0 h-full object-cover object-[60%_center]";
