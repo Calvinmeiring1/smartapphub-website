@@ -26,6 +26,7 @@ for (const route of [...routes, "/404"]) {
   page = page.replace("</head>", `<link rel="canonical" href="${escape(metadata.canonical)}" />${appBanner}${route === "/404" ? '<meta name="robots" content="noindex" />' : ""}</head>`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
   if (page.includes('<div id="root"></div>')) throw new Error(`Empty page: ${route}`);
+  if (route === "/") page = page.replace("</head>", '<meta name="business-profile-verification" content="S2fA_Mm33bscCgxao7kALcrwjdHQXlbNCy6kc1em-aE"></head>');
   const file = route === "/404" ? "dist/404.html" : route === "/" ? "dist/index.html" : `dist${route}/index.html`;
   await fs.mkdir(file.slice(0, file.lastIndexOf("/")), { recursive: true });
   await fs.writeFile(file, page);
